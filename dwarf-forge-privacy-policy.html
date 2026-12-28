@@ -8,7 +8,6 @@ body { margin:0; background:#e4d6b8; color:var(--ink); font:18px/1.55 -apple-sys
 header { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:24px; }
 .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 .brand img { width:52px; height:52px; border:2px solid var(--ink); border-radius:10px; }
-nav a { color:var(--accent); text-decoration:none; font-weight:600; }
 h1 { font-size:1.7rem; line-height:1.15; margin:0 0 18px; }
 h2 { font-size:1.22rem; margin:28px 0 8px; border-top:1px solid rgba(44,35,39,.25); padding-top:16px; }
 h3 { font-size:1.05rem; margin:20px 0 6px; }
@@ -18,14 +17,27 @@ li { margin: 5px 0; }
 strong { color: var(--ink); }
 a { color: var(--accent); }
 footer { margin-top:40px; border-top:1px solid rgba(44,35,39,.3); padding-top:14px; color:var(--muted); font-size:.9rem; }
-section.lang { scroll-margin-top: 12px; }
+.lang-radio { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); border:0; }
+.langs { display:flex; align-items:center; gap:6px; }
+.langs label { cursor:pointer; padding:7px 13px; border:2px solid var(--ink); border-radius:999px; font-weight:700; font-size:.92rem; line-height:1; user-select:none; }
+#lang-en:checked ~ header .langs label[for="lang-en"],
+#lang-ru:checked ~ header .langs label[for="lang-ru"] { background:var(--ink); color:var(--paper); }
+#lang-en:focus-visible ~ header .langs label[for="lang-en"],
+#lang-ru:focus-visible ~ header .langs label[for="lang-ru"] { outline:2px solid var(--accent); outline-offset:2px; }
+section.lang { display:none; }
+#lang-en:checked ~ #en, #lang-ru:checked ~ #ru { display:block; }
 </style></head>
 <body><div class="page">
+<input class="lang-radio" type="radio" name="lang" id="lang-en" checked>
+<input class="lang-radio" type="radio" name="lang" id="lang-ru">
 <header>
   <div class="brand"><img src="dwarf-forge-icon.png" alt="Dwarf Forge icon">Dwarf Forge: Anvil Age</div>
-  <nav><a href="#en">English</a> · <a href="#ru">Русский</a></nav>
+  <div class="langs" role="group" aria-label="Language">
+    <label for="lang-en">English</label>
+    <label for="lang-ru">Русский</label>
+  </div>
 </header>
-<section class="lang" id="en"><h1>Dwarf Forge: Anvil Age — Privacy Policy</h1>
+<section class="lang" id="en" lang="en"><h1>Dwarf Forge: Anvil Age — Privacy Policy</h1>
 <p><em>Effective 28 December 2026</em></p>
 <p>SpaceWhy ("we", "us") makes Dwarf Forge: Anvil Age (the "Game"). This policy explains what information the Game handles, why, and what you can do about it.</p>
 <h2>The short version</h2>
